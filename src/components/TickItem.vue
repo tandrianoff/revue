@@ -1,20 +1,31 @@
 <template>
 <p>{{ props.text }}</p>
 <button class="toggle" @click="toggle">
-    <span class="gbg" v-if="state">O</span>
-    <span class="rbg" v-if="!state">X</span>
+    <span v-if="props" :class="toggleClass" >{{ props.ticked ? "O":"X" }}</span>
 </button>
+<p>{{ randomAmt }}</p>
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue';
+import { defineProps, computed , defineEmits } from 'vue';
 
-const props = defineProps(['text']);
+const emit = defineEmits(['toggled']);
 
-let state = ref(false);
+const props = defineProps({
+    text: String,
+    ticked: Boolean
+});
+
+let randomAmt = computed(() => {
+    return Math.floor(Math.random()*100);
+});
+
+let toggleClass = computed(() => {
+    return {gbg:props.ticked, rbg:!props.ticked}
+});
 
 function toggle() {
-    state.value = !state.value;
+    emit('toggled');
 }
 
 </script>
