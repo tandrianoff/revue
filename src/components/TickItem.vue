@@ -3,7 +3,6 @@
 <button class="toggle" @click="toggle">
     <span v-if="props" :class="toggleClass" >{{ props.ticked ? "O":"X" }}</span>
 </button>
-<p>{{ randomAmt }}</p>
 </template>
 
 <script setup>
@@ -14,10 +13,6 @@ const emit = defineEmits(['toggled']);
 const props = defineProps({
     text: String,
     ticked: Boolean
-});
-
-let randomAmt = computed(() => {
-    return Math.floor(Math.random()*100);
 });
 
 let toggleClass = computed(() => {
